@@ -103,13 +103,54 @@ footer{background:#fff}.fs{padding:22px 0;border-bottom:1px solid var(--l)}.fs h
   <div class="fs" id="horarios"><h3>Horários de atendimento</h3><div class="fl"><span>🕒 Segunda a Sábado: 6h às 21h</span><span>🕒 Domingo: 6h às 20h</span></div></div>
   <div class="fs"><h3>Siga nossas redes sociais</h3><div class="fl"><a id="fig" target="_blank" rel="noopener"></a><a id="ffb" target="_blank" rel="noopener"></a></div></div>
  </div>
- <div class="fb"><div class="in"><span>© <span id="yr"></span> Supermercado RND — Taubaté/SP</span><span id="cnpj"></span></div></div>
+ <div class="fb"><div class="in"><span>© <span id="yr"></span> Supermercado RND — Taubaté/SP · Site desenvolvido para uso do RND</span><span id="cnpj"></span></div></div>
 </footer>
 <a class="wa" id="waf" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
 <div class="ov" id="ov" onclick="dr(0)"></div>
 <aside class="dr" id="dr"><div class="dh"><span>🛒 Meu carrinho</span><button onclick="dr(0)" style="font-size:22px">✕</button></div><div class="db" id="cb"></div><div class="df" id="cf"></div></aside>
 <div class="mo" id="mo" onclick="if(event.target==this)cm()"><div class="box" id="mb"></div></div>
 <div class="ts" id="ts"></div>
+
+<!-- Proteções de dissuasão: não impedem inspeção/cópia por ferramentas externas. -->
+<style>
+  /* Evita seleção acidental da interface; campos e textos de compra continuam selecionáveis. */
+  body, body * { -webkit-user-select: none; user-select: none; }
+  input, textarea, select, [contenteditable="true"],
+  .pn, .now, .old, .ci, .box, footer, .sec, .promo { -webkit-user-select: text; user-select: text; }
+  img { -webkit-user-drag: none; user-drag: none; }
+</style>
+<script>
+(() => {
+  'use strict';
+
+  // Barreiras simples contra cópia casual. Não substituem segurança no servidor.
+  document.addEventListener('contextmenu', event => {
+    if (!event.target.closest('input, textarea, select, [contenteditable="true"]')) {
+      event.preventDefault();
+    }
+  });
+
+  document.addEventListener('dragstart', event => {
+    if (event.target.closest('img')) event.preventDefault();
+  });
+
+  document.addEventListener('keydown', event => {
+    const key = (event.key || '').toLowerCase();
+    const blocked =
+      event.key === 'F12' ||
+      (event.ctrlKey && event.shiftKey && ['i', 'j', 'c'].includes(key)) ||
+      (event.ctrlKey && ['u', 's'].includes(key));
+
+    if (blocked) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+  }, true);
+
+  // Não bloqueia Ctrl+C em campos, endereços, carrinho ou dados que o cliente precise copiar.
+})();
+</script>
+
 <script>
 'use strict';
 /* ===== CONFIGURAÇÃO — edite aqui ===== */
