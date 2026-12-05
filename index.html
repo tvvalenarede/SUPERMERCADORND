@@ -62,9 +62,32 @@ footer{background:#fff}.fs{padding:22px 0;border-bottom:1px solid var(--l)}.fs h
 .fb{background:var(--b);color:#fff;padding:14px 0;font-size:13px}.fb .in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .wa{position:fixed;bottom:16px;left:16px;z-index:50;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;font-size:28px;box-shadow:0 8px 20px rgba(37,211,102,.4)}
 .ts{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(30px);background:#1A202C;color:#fff;padding:12px 20px;border-radius:10px;z-index:99;opacity:0;transition:.3s;font-size:14px;pointer-events:none;max-width:92vw;text-align:center}.ts.on{opacity:1;transform:translateX(-50%)}
-@media(max-width:768px){.hm{flex-wrap:wrap;gap:10px}.sr{order:3;flex:1 1 100%;max-width:none}.lt small{display:none}.sl h1,.sl h2{font-size:24px}.gr{grid-template-columns:repeat(2,1fr)}.pd{grid-template-columns:1fr;text-align:center}.g2,.pg,.ft{grid-template-columns:1fr}.ib{padding:8px 10px;font-size:13px}.gif-banner{padding:0}.gif-banner img{border-radius:0}.ft div{padding:22px}}
 .zap{flex:0 1 300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:#25d366;color:#fff;border-radius:12px;padding:6px 14px;min-height:46px;box-shadow:0 3px 8px rgba(0,0,0,.2);line-height:1.15;text-align:center;border:2px solid #fff}.zap b{font-size:14px}.zap small{font-size:11px}.zap:hover{background:#1ebe5b}
-@media(max-width:768px){.zap{order:4;flex:1 1 100%}}
+
+/* ===== RESPONSIVO ===== */
+@media(max-width:768px){
+  .sl h1,.sl h2{font-size:24px}
+  .gr{grid-template-columns:repeat(2,1fr)}
+  .pd{grid-template-columns:1fr;text-align:center}
+  .g2,.pg,.ft{grid-template-columns:1fr}
+  .ib{padding:8px 10px;font-size:13px}
+  .gif-banner{padding:0}
+  .gif-banner img{border-radius:0}
+  .ft div{padding:22px}
+}
+
+/* Cabeçalho mobile ampliado até 900px: busca em linha própria, lupa à esquerda e maior */
+@media(max-width:900px){
+  html{scroll-padding-top:260px}
+  .hm{flex-wrap:wrap;gap:8px;padding:8px 12px}
+  .logo{order:1}
+  .ab{order:1;margin-left:auto;gap:2px}
+  .sr{order:2;flex:1 1 100%;max-width:none;flex-direction:row-reverse}
+  .sr input{height:50px;font-size:16px;border-radius:0 12px 12px 0;padding:0 14px}
+  .sr button{width:58px;height:50px;font-size:20px;border:1px solid var(--l);border-right:0;border-radius:12px 0 0 12px}
+  .zap{order:3;flex:1 1 100%;min-height:44px}
+  .lt small{display:none}
+}
 </style>
 </head>
 <body>
